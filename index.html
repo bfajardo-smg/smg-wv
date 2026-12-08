@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WatchVote Daily Trivia · Prototype</title>
+<style>
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/jost-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --bg-inverse: var(--navy-900); /* @kind color */
+  --bg-primary: var(--neutral-white); /* @kind color */
+  --bg-secondary: var(--warm-500); /* @kind color */
+  --bg-subtle: var(--warm-200); /* @kind color */
+  --bg-tertiary: var(--warm-600); /* @kind color */
+  --bg-whisper: var(--warm-100); /* @kind color */
+  --border-accent: var(--bronze-700); /* @kind color */
+  --border-brand: var(--navy-900); /* @kind color */
+  --border-default: var(--neutral-200); /* @kind color */
+  --border-strong: var(--neutral-700); /* @kind color */
+  --border-subtle: var(--warm-400); /* @kind color */
+  --brand-accent-muted: var(--bronze-700-80); /* @kind color */
+  --brand-accent: var(--bronze-700); /* @kind color */
+  --brand-primary: var(--navy-900); /* @kind color */
+  --bronze-700-80: rgba(133,85,33,0.8); /* @kind color */
+  --bronze-700: rgb(133,85,33); /* @kind color */
+  --feedback-error-bg: var(--red-100); /* @kind color */
+  --feedback-error-default: var(--red-500); /* @kind color */
+  --feedback-error-text: var(--red-900); /* @kind color */
+  --feedback-success-bg: var(--green-100); /* @kind color */
+  --feedback-success-default: var(--green-500); /* @kind color */
+  --feedback-success-text: var(--green-900); /* @kind color */
+  --green-100: rgb(219,240,226); /* @kind color */
+  --green-400: rgb(118,193,70); /* @kind color */
+  --green-500: rgb(86,188,121); /* @kind color */
+  --green-900: rgb(24,122,58); /* @kind color */
+  --navy-900: rgb(14,21,42); /* @kind color */
+  --neutral-200: rgb(217,217,217); /* @kind color */
+  --neutral-400: rgb(171,162,152); /* @kind color */
+  --neutral-700: rgb(79,79,79); /* @kind color */
+  --neutral-900: rgb(34,34,34); /* @kind color */
+  --neutral-black: rgb(0,0,0); /* @kind color */
+  --neutral-white: rgb(255,255,255); /* @kind color */
+  --red-100: rgb(247,212,214); /* @kind color */
+  --red-500: rgb(193,39,45); /* @kind color */
+  --red-900: rgb(187,34,40); /* @kind color */
+  --text-accent: var(--bronze-700); /* @kind color */
+  --text-brand: var(--navy-900); /* @kind color */
+  --text-muted: var(--neutral-400); /* @kind color */
+  --text-on-dark: var(--neutral-white); /* @kind color */
+  --text-primary: var(--neutral-900); /* @kind color */
+  --text-secondary: var(--neutral-700); /* @kind color */
+  --warm-100: rgb(251,248,243); /* @kind color */
+  --warm-200: rgb(248,243,239); /* @kind color */
+  --warm-300: rgb(245,240,236); /* @kind color */
+  --warm-400: rgb(235,231,228); /* @kind color */
+  --warm-500: rgb(237,230,223); /* @kind color */
+  --warm-600: rgb(235,220,203); /* @kind color */
+}
+/* WatchVote typography.
+   Two families: Cormorant Garamond (editorial headings) + Jost (UI/body/labels).
+   Values transcribed verbatim from the Figma type specimen — do not round. */
+
+:root {
+  /* Families */
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Heading scale — Cormorant Garamond */
+  --text-h1: 56px;
+  --text-h2: 40px;
+  --text-h3: 32px;
+  --text-h3-accent: 33px;
+  --text-h4: 24px;
+  --text-h5: 21px;
+  --text-h6: 18px;
+
+  /* Body & label scale — Jost */
+  --text-body: 18px;
+  --text-body-sm: 16px;
+  --text-caption: 14px;
+  --text-label-lg: 21px;
+  --text-label: 18px;
+  --text-label-sm: 16px;
+  --text-micro: 11px;
+
+  /* Line heights */
+  --leading-tight: 100%;
+  --leading-heading: 125%;
+  --leading-body: 150%;
+
+  /* Tracking */
+  --tracking-label: 0.04em;
+}
+
+/* ---- Heading utility classes (Cormorant Garamond) ---- */
+.wv-h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h1); line-height: var(--leading-tight); color: var(--text-brand); }
+.wv-h2 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h2); line-height: var(--leading-tight); color: var(--text-brand); }
+.wv-h3 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-heading); color: var(--text-brand); }
+.wv-h3-accent { font-family: var(--font-display); font-weight: var(--weight-semibold); font-style: italic; font-size: var(--text-h3-accent); line-height: var(--leading-heading); color: var(--text-accent); }
+.wv-h4 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--text-brand); }
+.wv-h4-accent { font-family: var(--font-display); font-weight: var(--weight-semibold); font-style: italic; font-size: var(--text-h4); line-height: var(--leading-heading); color: var(--text-accent); }
+.wv-h5 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h5); line-height: var(--leading-heading); color: var(--text-brand); }
+.wv-h5-italic { font-family: var(--font-display); font-weight: var(--weight-regular); font-style: italic; font-size: var(--text-h5); line-height: var(--leading-heading); color: var(--text-brand); }
+.wv-h6 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h6); line-height: var(--leading-heading); color: var(--text-brand); }
+
+/* ---- Body utility classes (Jost) ---- */
+.wv-body { font-family: var(--font-sans); font-weight: var(--weight-regular); font-size: var(--text-body); line-height: var(--leading-body); color: var(--text-primary); }
+.wv-body-sm { font-family: var(--font-sans); font-weight: var(--weight-regular); font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--text-primary); }
+.wv-caption { font-family: var(--font-sans); font-weight: var(--weight-regular); font-size: var(--text-caption); line-height: var(--leading-body); color: var(--text-secondary); }
+
+/* ---- Label utility classes (Jost, tight leading) ---- */
+.wv-label-lg { font-family: var(--font-sans); font-weight: var(--weight-medium); font-size: var(--text-label-lg); line-height: var(--leading-tight); }
+.wv-label { font-family: var(--font-sans); font-weight: var(--weight-medium); font-size: var(--text-label); line-height: var(--leading-tight); }
+.wv-label-sm { font-family: var(--font-sans); font-weight: var(--weight-medium); font-size: var(--text-label-sm); line-height: var(--leading-tight); }
+.wv-label-strong { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-label-lg); line-height: var(--leading-tight); }
+/* WatchVote spacing, radii & elevation.
+   The source .fig has no dedicated spacing variable collection; these scale
+   values are distilled from recurring auto-layout gaps/paddings in the file
+   (8, 20, 24, 32, 80...) and the observed radii (6, 10) and shadows. */
+
+:root {
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-hairline: 1px;
+  --border-thick: 2px;
+
+  /* Elevation */
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-raised: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-inset-border: inset 0 0 0 1px var(--border-default);
+}
+
+:root{--font-display:"Cormorant Garamond",Georgia,serif;--font-sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg-whisper);color:var(--text-primary);font-family:var(--font-sans)}
+button{font:inherit}
+a{color:var(--brand-accent)}
+.only-desk{display:block}.only-mob{display:none}
+.demo{background:var(--brand-primary);color:#fff;font-size:14px}
+.demo-in{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.demo-in p{margin:0;line-height:1.5}
+.demo-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;min-height:32px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff}
+.chip[aria-pressed="true"]{background:#fff;color:var(--brand-primary)}
+.chip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.site-nav{border-radius:0}
+.site-nav nav{border-radius:0 !important;box-shadow:inset 0 -1px 0 var(--border-subtle) !important}
+.col{max-width:880px;margin:0 auto;padding:56px 0 80px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-weight:500;font-size:14px;letter-spacing:.08em;color:var(--text-secondary);margin:0}
+.eyebrow.acc{color:var(--brand-accent)}
+h1.title{margin:0;font-family:var(--font-display);font-weight:700;font-size:64px;line-height:.95;color:var(--brand-primary)}
+.lead{margin:0;font-size:19px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty}
+.fresh{font-weight:500;font-size:15px;color:var(--brand-accent)}
+header.head{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px var(--border-subtle)}
+.prog{display:flex}
+.prog-main{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column;gap:12px}
+.prog-title{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1;color:var(--brand-primary)}
+.bar{height:8px;border-radius:4px;background:var(--warm-400);overflow:hidden}.bar>i{display:block;height:100%;border-radius:4px;background:var(--brand-accent);transition:width .4s}
+.muted{font-size:15px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:inset 1px 0 0 var(--border-subtle)}
+.stat{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.stat+.stat{box-shadow:inset 1px 0 0 var(--border-subtle)}
+.stat b{font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1;color:var(--brand-primary);white-space:nowrap}
+.stat b.acc{color:var(--brand-accent)}
+.challenge{padding:24px;border-radius:10px;background:var(--warm-200);box-shadow:inset 0 0 0 1px var(--brand-accent);display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.challenge h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.1;color:var(--brand-primary);text-wrap:balance}
+.sq{display:flex;gap:8px}.sq span{width:32px;height:32px;border-radius:6px}
+.steps{display:flex;align-items:center;gap:8px}
+.arrow{all:unset;flex:none;width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--border-subtle);background:#fff;color:var(--brand-primary)}
+.arrow[aria-disabled="true"]{opacity:.4;cursor:default}
+.step-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.step{all:unset;min-height:64px;padding:8px 4px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--text-secondary);font-weight:500;font-size:14px;white-space:nowrap}
+.step:hover,.arrow:hover{background:var(--warm-200)}
+.step[aria-current="step"]{background:var(--warm-200);box-shadow:inset 0 0 0 1px var(--brand-accent);color:var(--brand-primary)}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--brand-primary);box-shadow:inset 0 0 0 1.5px var(--brand-primary)}
+.dot.ok{background:var(--green-900);color:#fff;box-shadow:none}.dot.no{background:var(--red-500);color:#fff;box-shadow:none}
+.qcard{padding:40px;display:flex;flex-direction:column;gap:24px}
+.bench{display:flex;gap:16px;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--border-subtle)}
+.bench img{width:64px;height:64px;flex:none;border-radius:50%}
+.bench .name{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.1;color:var(--brand-primary)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{padding:4px 8px;border-radius:4px;background:var(--warm-200);font-weight:500;font-size:14px;letter-spacing:.06em;color:var(--brand-accent)}
+.tag.dark{background:var(--brand-primary);color:#fff}
+h2.q{margin:0;font-family:var(--font-display);font-weight:700;font-size:36px;line-height:1.15;color:var(--brand-primary);text-wrap:pretty}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figcaption{font-size:14px;color:var(--text-muted)}
+.crop{width:320px;height:320px;border-radius:10px;background:var(--warm-200);display:block}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{all:unset;width:100%;min-height:64px;display:flex;gap:16px;align-items:center;padding:12px 16px;border-radius:10px;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--border-subtle);transition:background .15s,box-shadow .15s;box-sizing:border-box}
+.opt:hover{background:var(--warm-200);box-shadow:inset 0 0 0 1px var(--brand-accent)}
+.opt[aria-checked="true"]{background:var(--warm-200);box-shadow:inset 0 0 0 2px var(--brand-accent)}
+.opt:focus-visible,.step:focus-visible,.arrow:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--brand-accent);outline-offset:2px}
+.badge{width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;background:var(--warm-200);color:var(--brand-accent)}
+.opt[aria-checked="true"] .badge{background:var(--brand-accent);color:#fff}
+.olabel{flex:1;font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.2;color:var(--brand-primary)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.btn{all:unset;box-sizing:border-box;min-height:56px;padding:0 32px;border-radius:var(--radius-md,8px);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--brand-primary);color:#fff;font-weight:500;font-size:16px;text-align:center}
+.btn:hover{filter:brightness(1.15)}
+.btn[aria-disabled="true"]{opacity:.4;cursor:default;filter:none}
+.btn.o{background:transparent;color:var(--brand-primary);box-shadow:inset 0 0 0 1px var(--brand-primary)}
+.btn.o:hover{background:var(--warm-200);filter:none}
+.small{font-size:14px;color:var(--text-secondary)}
+.verdict{padding:24px;border-radius:10px;display:flex;gap:24px}
+.verdict.ok{background:var(--feedback-success-bg)}.verdict.no{background:var(--feedback-error-bg)}
+.verdict .full{width:200px;height:200px;border-radius:8px}
+.verdict .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.vhead{font-weight:500;font-size:14px;letter-spacing:.08em}
+.ok .vhead{color:var(--green-900)}.no .vhead{color:var(--red-900)}
+.pill{display:inline-flex;align-items:center;padding:4px 16px;border-radius:999px;background:var(--green-900);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.answer{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.2;color:var(--brand-primary)}
+.expl{margin:0;font-size:16px;line-height:1.55;text-wrap:pretty}
+.more{align-self:flex-start;font-weight:500;font-size:15px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;gap:8px}
+.more:hover{text-decoration:underline}
+.res{padding:12px 16px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--border-subtle);display:flex;flex-direction:column;gap:8px;opacity:.7}
+.res.c{background:var(--feedback-success-bg);box-shadow:inset 0 0 0 2px var(--green-500);opacity:1}
+.res.p{background:var(--feedback-error-bg);box-shadow:inset 0 0 0 2px var(--red-500);opacity:1}
+.res .top{display:flex;align-items:center;gap:16px}
+.res.c .badge{background:var(--green-900);color:#fff}.res.p .badge{background:var(--red-500);color:#fff}
+.res .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.res .rtag{font-weight:500;font-size:14px;letter-spacing:.04em}
+.res.c .rtag{color:var(--green-900)}.res.p .rtag{color:var(--red-900)}
+.res .pct{flex:none;font-weight:600;font-size:16px;color:var(--brand-primary)}
+.track{height:4px;border-radius:2px;background:var(--warm-400);overflow:hidden}.track>i{display:block;height:100%;background:var(--brand-accent-muted)}
+.res.c .track>i{background:var(--green-500)}.res.p .track>i{background:var(--red-500)}
+.sum{padding:40px;display:flex;flex-direction:column;gap:32px}
+.sum h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:48px;line-height:1.05;color:var(--brand-primary)}
+.bigsq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px}
+.bigsq div{display:flex;flex-direction:column;gap:8px}
+.bigsq span.b{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:#fff}
+.bigsq span.l{font-weight:500;font-size:14px;color:var(--text-secondary);text-align:center}
+.newtitle{padding:24px;border-radius:10px;background:var(--warm-200);box-shadow:inset 0 0 0 1px var(--brand-accent);display:flex;align-items:center;gap:24px}
+.troph{width:56px;height:56px;flex:none;border-radius:50%;background:var(--brand-accent);display:flex;align-items:center;justify-content:center;color:#fff}
+.block{display:flex;flex-direction:column;gap:16px;padding-top:32px;border-top:1px solid var(--border-subtle)}
+.h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.1;color:var(--brand-primary)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+pre.share{margin:0;padding:16px;border-radius:8px;background:var(--bg-whisper);font-family:var(--font-sans);font-size:15px;line-height:1.6;white-space:pre-wrap}
+label.fld{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px}
+label.fld input{width:100%;max-width:440px;min-height:56px;padding:0 16px;border-radius:8px;border:1px solid var(--border-subtle);background:#fff;font:inherit;font-size:16px;font-weight:400;color:var(--text-primary)}
+label.fld input:focus{outline:2px solid var(--brand-accent);outline-offset:1px}
+.toast{min-height:24px;font-weight:500;font-size:15px;color:var(--green-900)}
+.lb-head{padding:32px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;gap:4px;background:var(--warm-200);border-radius:10px;padding:4px;align-self:flex-start}
+.tab{all:unset;flex:1;box-sizing:border-box;min-height:48px;padding:0 24px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;font-weight:500;font-size:15px;white-space:nowrap;color:var(--text-secondary)}
+.tab[aria-selected="true"]{background:#fff;color:var(--brand-primary);box-shadow:inset 0 0 0 1px var(--border-subtle)}
+.lrow{display:grid;gap:16px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--border-subtle);background:#fff}
+.lrow.h{background:var(--bg-whisper);border-top:1px solid var(--border-subtle);font-weight:500;font-size:14px;letter-spacing:.08em;color:var(--text-secondary)}
+.lrow.me{background:var(--warm-200);box-shadow:inset 3px 0 0 var(--brand-accent)}
+.lrow .rk{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1;color:var(--text-muted)}
+.lrow .rk.top,.lrow.me .rk{color:var(--brand-accent)}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--warm-600);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--brand-accent)}
+.me .av{background:var(--brand-primary);color:#fff}
+.nm{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nm b{font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl{font-size:15px;color:var(--text-secondary)}
+.val{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-weight:500;font-size:16px;color:var(--brand-primary);white-space:nowrap}
+.r{text-align:right}
+.lb-note{margin:0;padding:24px;font-size:14px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.wa{background:var(--warm-600);border-radius:10px;padding:28px 32px;display:flex;gap:16px 24px;align-items:center}
+.wa .ic{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--brand-accent)}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(14,21,42,.56);display:flex;justify-content:center;align-items:flex-start;padding:15vh 16px 16px;overflow:auto}
+.modal{position:relative;width:100%;max-width:560px;background:#fff;border-radius:10px;box-shadow:0 24px 64px rgba(14,21,42,.32);padding:40px 32px 32px;display:flex;flex-direction:column;gap:24px}
+.modal h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.1;color:var(--brand-primary)}
+.x{all:unset;position:absolute;top:16px;right:16px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;color:var(--brand-primary)}
+.saved{padding:16px;border-radius:8px;background:var(--warm-200);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:767px){
+.only-desk{display:none}.only-mob{display:block}
+.col{padding:32px 16px 48px;gap:16px}
+h1.title{font-size:40px;line-height:1}
+.lead{font-size:16px}
+.prog{flex-direction:column}
+.stats{box-shadow:inset 0 1px 0 var(--border-subtle)}
+.stat{padding:24px 16px}.stat b{font-size:22px}
+.steps .arrow{display:none}
+.step-grid{gap:4px}
+.qcard{padding:24px 16px}
+h2.q{font-size:26px}
+.olabel{font-size:20px}
+.crop{width:100%;height:auto;aspect-ratio:1/1}
+.verdict{flex-direction:column}.verdict .full{width:100%;height:auto;aspect-ratio:1/1}
+.btn{width:100%}
+.btns .btn{flex:1 1 100%}
+.sum{padding:24px 16px}.sum h2{font-size:36px}
+.lb-head{padding:24px 16px}.tabs{align-self:stretch}
+.lrow{padding:12px 16px}
+.lb-note{padding:24px 16px}
+.wa{flex-direction:column;align-items:stretch;padding:24px 16px}
+.modal{padding:40px 24px 24px}.mbtns{grid-template-columns:minmax(0,1fr)}
+.demo-in{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="region" aria-label="Demo controls"><div class="demo-in">
+<p>Prototype ✦ Answers stay in this tab. Players, percentages and the Bench watchmaker are sample data.</p>
+<div class="demo-ctl" id="demo"></div>
+</div></div>
+<div class="site-nav only-desk"><div style="border-radius:0px;box-shadow:inset 0 -1px 0 var(--border-subtle)"><nav style="border-radius:var(--radius-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--border-subtle);background:var(--neutral-white)"><div style="background:var(--brand-primary);color:var(--text-on-dark);display:flex;align-items:center;justify-content:center;height:48px;padding:0 16px;font-family:var(--font-sans);font-weight:500;font-size:16px;line-height:1;text-align:center">Elevating horology by strengthening the collector’s voice</div><div style="display:flex;align-items:center;padding:24px;border-bottom:1px solid var(--border-subtle)"><div style="flex:1"></div><img alt="WatchVote" src="assets/logos/horizontal-color-slogan.svg" style="display:block;height:88px"/><div style="flex:1;display:flex;justify-content:flex-end"><button aria-label="Account" style="width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:none;cursor:pointer;background:var(--bg-secondary);transition:background-color 140ms ease" type="button"><span style="font-family:var(--font-sans);font-weight:500;font-size:24px;line-height:1;color:var(--text-primary)">S</span></button></div></div><div style="display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 0"><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>About Us</span></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>Vote</span></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>GPHG Edition</span></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>Past Results</span></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>Blog</span><svg fill="none" height="18" style="color:var(--text-primary)" viewbox="0 0 24 24" width="18"><path d="M 12.728 8.485 L 14.142 7.071 L 7.071 0 L 0 7.071 L 1.414 8.485 L 7.071 2.828 L 12.728 8.485 Z" fill="currentColor" fill-rule="nonzero" transform="matrix(1 0 0 -1 4.929 16.243)"></path></svg></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--text-primary);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>Collector’s Choice Awards</span></a><a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px;text-decoration:none;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1;color:var(--brand-accent);transition:color 140ms ease;white-space:nowrap;cursor:pointer"><span>Trivia</span></a></div></nav></div></div>
+<div class="site-nav only-mob"><div style="border-radius:0px;box-shadow:inset 0 -1px 0 var(--border-subtle)"><nav style="border-radius:var(--radius-md);background:var(--neutral-white);box-shadow:inset 0 0 0 1px var(--border-subtle);padding:10px"><div style="display:flex;align-items:center;justify-content:space-between;height:64px"><button aria-label="Open menu" style="width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:none;cursor:pointer;background:transparent;transition:background-color 140ms ease" type="button"><svg fill="none" height="24" style="color:var(--brand-primary)" viewbox="0 0 24 24" width="24"><path d="M6 8.99999C6 8.66862 6.26863 8.39999 6.6 8.39999H17.4C17.7314 8.39999 18 8.66862 18 8.99999C18 9.33136 17.7314 9.59999 17.4 9.59999H6.6C6.26863 9.59999 6 9.33136 6 8.99999Z" fill="currentColor"></path><path d="M6 15C6 14.6686 6.26863 14.4 6.6 14.4H17.4C17.7314 14.4 18 14.6686 18 15C18 15.3314 17.7314 15.6 17.4 15.6H6.6C6.26863 15.6 6 15.3314 6 15Z" fill="currentColor"></path></svg></button><img alt="WatchVote" src="assets/logos/horizontal-color.svg" style="display:block;height:44px"/><button aria-label="Account" style="width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:none;cursor:pointer;background:var(--bg-secondary);transition:background-color 140ms ease" type="button"><span style="font-family:var(--font-sans);font-weight:500;font-size:24px;line-height:1;color:var(--text-primary)">S</span></button></div></nav></div></div>
+<main id="app" class="col"></main>
+<footer style="width:100%;box-sizing:border-box;background:#fff;border-top:1px solid var(--border-subtle);padding:80px clamp(16px,5vw,64px) 0;display:flex;flex-direction:column;align-items:center;gap:80px;font-family:var(--font-sans);color:var(--brand-primary)">
+<img alt="WatchVote, by collectors for collectors" src="assets/logos/horizontal-color-slogan.svg" style="height:clamp(88px,12vw,144px);width:auto;max-width:100%;display:block"/>
+<div style="width:100%;max-width:1280px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:48px 64px">
+<div style="flex:1 1 160px;display:flex;flex-direction:column;gap:32px">
+<span style="font-family:var(--font-sans);font-weight:500;font-size:21px;line-height:1;color:var(--brand-accent)">INFORMATION</span>
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<a class="wv-flink" href="https://watchvote.com/our-manifesto/" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">ABOUT US</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">FAQ</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">REGISTER</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">PRIVACY POLICY</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">TERMS AND CONDITIONS</a>
+</div>
+</div>
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:32px">
+<span style="font-family:var(--font-sans);font-weight:500;font-size:21px;line-height:1;color:var(--brand-accent)">WATCHVOTE</span>
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<a class="wv-flink" href="https://watchvote.com/watch-vote-detailed/" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">VOTE WATCH OF THE WEEK</a>
+<a class="wv-flink" href="https://watchvote.com/past-votings/" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">PAST VOTINGS</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">NOMINATE A WATCH</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">SUBMIT AN ARTICLE</a>
+</div>
+</div>
+<div style="flex:1 1 140px;display:flex;flex-direction:column;gap:32px">
+<span style="font-family:var(--font-sans);font-weight:500;font-size:21px;line-height:1;color:var(--brand-accent)">GET IN TOUCH</span>
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">CONTACT US</a>
+<a class="wv-flink" href="#" style="font-size:16px;line-height:1;color:var(--brand-primary);text-decoration:none">ADVERTISE</a>
+</div>
+</div>
+<div style="flex:1 1 120px;display:flex;flex-direction:column;gap:32px">
+<span style="font-family:var(--font-sans);font-weight:500;font-size:21px;line-height:1;color:var(--brand-accent)">FOLLOW US</span>
+<div style="display:flex;gap:24px;align-items:center">
+<a aria-label="WatchVote on Instagram" href="#" style="display:inline-flex;color:var(--brand-primary)"><div style="display: contents;"><svg fill="none" height="24" viewbox="0 0 24 24" width="24"><path d="M 5.8 0 L 14.2 0 C 17.4 0 20 2.6 20 5.8 L 20 14.2 C 20 15.738 19.389 17.214 18.301 18.301 C 17.214 19.389 15.738 20 14.2 20 L 5.8 20 C 2.6 20 0 17.4 0 14.2 L 0 5.8 C 0 4.262 0.611 2.786 1.699 1.699 C 2.786 0.611 4.262 0 5.8 0 Z M 5.6 2 C 4.645 2 3.73 2.379 3.054 3.054 C 2.379 3.73 2 4.645 2 5.6 L 2 14.4 C 2 16.39 3.61 18 5.6 18 L 14.4 18 C 15.355 18 16.27 17.621 16.946 16.946 C 17.621 16.27 18 15.355 18 14.4 L 18 5.6 C 18 3.61 16.39 2 14.4 2 L 5.6 2 Z M 15.25 3.5 C 15.582 3.5 15.899 3.632 16.134 3.866 C 16.368 4.101 16.5 4.418 16.5 4.75 C 16.5 5.082 16.368 5.399 16.134 5.634 C 15.899 5.868 15.582 6 15.25 6 C 14.918 6 14.601 5.868 14.366 5.634 C 14.132 5.399 14 5.082 14 4.75 C 14 4.418 14.132 4.101 14.366 3.866 C 14.601 3.632 14.918 3.5 15.25 3.5 Z M 10 5 C 11.326 5 12.598 5.527 13.536 6.464 C 14.473 7.402 15 8.674 15 10 C 15 11.326 14.473 12.598 13.536 13.536 C 12.598 14.473 11.326 15 10 15 C 8.674 15 7.402 14.473 6.464 13.536 C 5.527 12.598 5 11.326 5 10 C 5 8.674 5.527 7.402 6.464 6.464 C 7.402 5.527 8.674 5 10 5 Z M 10 7 C 9.204 7 8.441 7.316 7.879 7.879 C 7.316 8.441 7 9.204 7 10 C 7 10.796 7.316 11.559 7.879 12.121 C 8.441 12.684 9.204 13 10 13 C 10.796 13 11.559 12.684 12.121 12.121 C 12.684 11.559 13 10.796 13 10 C 13 9.204 12.684 8.441 12.121 7.879 C 11.559 7.316 10.796 7 10 7 Z" fill="currentColor" fill-rule="nonzero" transform="matrix(1 0 0 1 2 2)"></path></svg></div></a>
+<a aria-label="WatchVote on YouTube" href="#" style="display:inline-flex;color:var(--brand-primary)"><div style="display: contents;"><svg fill="none" height="24" viewbox="0 0 24 24" width="24"><path d="M 8 10 L 13.19 7 L 8 4 L 8 10 Z M 19.56 2.17 C 19.69 2.64 19.78 3.27 19.84 4.07 C 19.91 4.87 19.94 5.56 19.94 6.16 L 20 7 C 20 9.19 19.84 10.8 19.56 11.83 C 19.31 12.73 18.73 13.31 17.83 13.56 C 17.36 13.69 16.5 13.78 15.18 13.84 C 13.88 13.91 12.69 13.94 11.59 13.94 L 10 14 C 5.81 14 3.2 13.84 2.17 13.56 C 1.27 13.31 0.69 12.73 0.44 11.83 C 0.31 11.36 0.22 10.73 0.16 9.93 C 0.09 9.13 0.06 8.44 0.06 7.84 L 0 7 C 0 4.81 0.16 3.2 0.44 2.17 C 0.69 1.27 1.27 0.69 2.17 0.44 C 2.64 0.31 3.5 0.22 4.82 0.16 C 6.12 0.09 7.31 0.06 8.41 0.06 L 10 0 C 14.19 0 16.8 0.16 17.83 0.44 C 18.73 0.69 19.31 1.27 19.56 2.17 Z" fill="currentColor" fill-rule="nonzero" transform="matrix(1 0 0 1 2 5)"></path></svg></div></a>
+</div>
+</div>
+<div style="flex:2 1 300px;max-width:470px;display:flex;flex-direction:column;gap:32px">
+<span style="font-family:var(--font-sans);font-weight:500;font-size:21px;line-height:1;color:var(--brand-accent)">JOIN THE COMMUNITY</span>
+<p style="margin:0;font-size:16px;line-height:1.4;color:var(--brand-primary);text-wrap:pretty">Subscribe to receive the latest watch news straight to your inbox</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<label for="wv-footer-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email</label>
+<input id="wv-footer-email" placeholder="Email" style="flex:1 1 200px;min-width:0;height:64px;padding:0 16px;box-sizing:border-box;border-radius:10px;border:none;box-shadow:inset 0 0 0 1px var(--border-subtle);background:var(--bg-whisper);font-family:var(--font-sans);font-size:16px;color:var(--brand-primary)" type="email"/>
+<div style="display: contents;"><button style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:20px 24px;border-radius:var(--radius-md);border:none;font-family:var(--font-sans);font-weight:500;font-size:18px;line-height:1;cursor:pointer;opacity:1;transition:filter 140ms ease, background-color 140ms ease;white-space:nowrap;background:var(--brand-accent);color:var(--text-on-dark);box-shadow:none" type="button"><span>Subscribe</span></button></div>
+</div>
+</div>
+</div>
+<div style="width:100%;max-width:1280px;border-top:1px solid var(--border-subtle);padding:24px 0 32px;display:flex;justify-content:center">
+<span style="font-size:16px;line-height:1.4;color:var(--brand-primary);text-align:center;text-wrap:pretty">Copyright © 2026, WatchVote. by <a href="https://screenmediagroup.com" style="color:var(--brand-accent);font-weight:500">SMG Digital AI Marketing Agency</a> | All Rights Reserved</span>
+</div>
+</footer>
+<div id="modal-root"></div>
+<script>
+(() => {
+const DIAL = { crop: 'assets/trivia/dial-detail.svg', full: 'assets/trivia/dial-full.svg', credit: 'Original demo illustration ✦ Fictional watch' };
+const BENCH = { name: 'Mira Pinwheel', where: 'Pinwheel Bench (fictional)', city: 'Imaginary Harbor', photo: 'assets/trivia/bench-portrait.svg' };
+const ROUNDS = {
+  wed: { label: 'WED 25 NOV', share: 'Wed 25 Nov', base: 147, streakBefore: 6, qs: [
+    { prompt: 'Which type of bracelet closure folds over itself?', options: ['Deployant clasp', 'Pin buckle', 'Spring bar', 'Screw-down crown'], c: 0, votes: [79, 12, 19, 9], more: true, explanation: 'A deployant clasp hinges open while keeping the strap or bracelet in a loop. That makes the watch less likely to fall while you put it on.' },
+    { prompt: 'Which kind of watch is shown in this dial detail?', options: ['Pilot’s chronograph', 'Diver’s watch', 'Dress watch', 'World timer'], c: 1, votes: [16, 61, 18, 14], img: DIAL, explanation: 'The minute hashes at the edge and the luminous triangle are clues to an elapsed-time bezel. The full view shows why this layout is useful underwater: the time and minute scale are easy to pick out.' },
+    { prompt: 'What does a steel part’s heat-blued finish come from?', options: ['An oxide layer', 'An enamel overlay', 'A sapphire coating', 'A magnetized surface'], c: 0, votes: [49, 14, 17, 12], explanation: 'Heating a polished steel part grows a thin oxide film that gives it color through interference. The same process can produce straw and purple hues before it reaches blue.' },
+    { prompt: 'In a lever escapement, what event follows unlocking a pallet stone?', options: ['The mainspring rewinds', 'The lever delivers impulse', 'The rotor reverses', 'The date jumps'], c: 1, votes: [16, 39, 16, 10], explanation: 'Once the escape tooth is released, it slides along an impulse surface and passes energy to the balance through the lever. The other pallet then locks the wheel until the next swing.' }
+  ] },
+  fri: { label: 'FRI 27 NOV', share: 'Fri 27 Nov', base: 152, streakBefore: 8, qs: [
+    { prompt: 'Where do most straps attach to a watch case?', options: ['At the lugs', 'At the crown wheel', 'At the seconds hand', 'At the crystal gasket'], c: 0, votes: [84, 14, 17, 9], explanation: 'Lugs are the projections that support the strap or bracelet. Their spacing determines which strap width will fit.' },
+    { prompt: 'What does a stopwatch-style chronograph add to a watch?', options: ['An alarm', 'A timing function', 'A second calendar', 'An automatic winder'], c: 1, votes: [18, 66, 16, 14], explanation: 'A chronograph starts and stops an elapsed-time display separately from the main timekeeping. A minutes counter lets you time more than a single sweep of its seconds hand.' },
+    { prompt: 'Which characteristic does a watchmaker check with a timegrapher?', options: ['Crystal thickness', 'Case hardness', 'Beat error', 'Water pressure'], c: 2, votes: [20, 16, 54, 12], explanation: 'A timegrapher listens to the movement’s acoustic events. The spacing between alternating ticks reveals whether the beat is symmetric.' },
+    { prompt: 'What should you check first when an uncased movement has healthy amplitude dial-up but drops sharply dial-down?', options: ['Endshake and the two balance pivot bearings', 'The bezel click spring', 'The date jumper’s tooth count', 'The dial printing'], c: 0, votes: [44, 12, 14, 10], bench: BENCH, explanation: 'At my bench I look at the surfaces the balance pivots rest on in each flat position. Unequal dirt, damage or oil can make the balance lose energy on one side even when the other position looks healthy.' }
+  ] }
+};
+const LOGO_DATA = 'data:image/svg+xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%20556.21%22%3E%3Cpath%20d%3D%22m407.56%2C203.29c-2.51%2C2.51-13.53%2C17.03-18.54%2C34.32l-43.34%2C135.77h-19.54l-37.82-118.99-38.08%2C118.99h-19.54l-43.09-135.77c-7.01-21.29-11.77-27.05-17.53-34.32h36.07c-2.76%2C1.5-4.76%2C6.76-4.76%2C14.53%2C0%2C5.01%2C1%2C11.52%2C3.26%2C18.79l36.57%2C119.24%2C47.09-146.79%2C48.6%2C147.29%2C35.07-119.74c2-7.01%2C3.76-13.78%2C3.76-19.79%2C0-5.01-1.25-9.52-5.26-13.53h37.07Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m550.85%2C373.38c-5.01-4.76-14.03-22.29-18.54-34.32l-51.35-135.77h-19.54l-51.35%2C135.77c-4.26%2C12.02-11.52%2C27.05-17.53%2C34.32h36.32c-4.51-2.76-6.26-7.51-6.26-13.28%2C0-6.51%2C2.25-14.28%2C4.51-20.29l4.76-13.03%2C6.26-16.28%2C33.07-89.68%2C33.32%2C89.68%2C6.01%2C16.28%2C4.76%2C13.28c2.26%2C5.76%2C4.26%2C12.28%2C4.26%2C18.54%2C0%2C5.51-1.5%2C10.77-5.76%2C14.78h37.07Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m678.61%2C235.86c-12.02-14.78-27.3-16.28-43.34-16.28h-19.79v118.49c0%2C34.32%2C9.27%2C35.32%2C9.27%2C35.32h-35.07s9.27-1%2C9.27-35.32v-118.49h-19.79c-16.03%2C0-31.31%2C1.5-43.34%2C16.28.75-6.01%2C1.25-12.52%2C1.5-19.79v-9.02c0-2.76%2C0-5.51-.25-8.02%2C6.76%2C4.26%2C18.54%2C4.26%2C28.06%2C4.26h84.42c9.27%2C0%2C21.04%2C0%2C27.81-4.26-.25%2C2-.25%2C4.26-.25%2C6.76%2C0%2C3.26%2C0%2C6.76.25%2C10.27.25%2C7.27.5%2C13.78%2C1.25%2C19.79Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m713.68%2C288.46c0%2C38.08%2C22.8%2C70.39%2C67.38%2C70.39%2C29.81%2C0%2C50.1-15.03%2C59.87-39.08v35.32c-13.28%2C12.27-34.57%2C20.04-59.87%2C20.04-54.36%2C0-85.17-39.58-85.17-86.67s30.81-86.92%2C85.17-86.92c25.3%2C0%2C46.34%2C8.27%2C59.87%2C20.29v37.07c-14.03-27.05-30.06-41.08-59.87-41.08-44.59%2C0-67.38%2C32.82-67.38%2C70.64Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m1027.31%2C338.06c0%2C34.32%2C9.27%2C35.32%2C9.27%2C35.32h-35.07s9.52-1%2C9.52-35.32v-41.58h-104.21v41.58c0%2C34.32%2C9.27%2C35.32%2C9.27%2C35.32h-34.82s9.27-1%2C9.27-35.32v-99.45c0-34.32-9.27-35.32-9.27-35.32h34.82s-9.27%2C1-9.27%2C35.32v41.58h104.21v-41.58c0-34.32-9.52-35.32-9.52-35.32h35.07s-9.27%2C1-9.27%2C35.32v99.45Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m1182.31%2C203.28l8.05%2C8.05c2.54%2C2.54%2C3.83%2C6.04%2C3.83%2C10.39%2C0%2C4.63-1.23%2C10.33-3.49%2C16.11l-37.23%2C100.7-37.24-100.72c-2.63-7.01-3.96-12.9-3.96-17.51%2C0-4.23%2C1.09-6.99%2C3.26-8.19l15.91-8.84h-62.04l6.06%2C7.64c5.19%2C6.54%2C11.9%2C20.62%2C15.85%2C31.17l49.67%2C131.33h24.98l49.68-131.34c4.37-11.65%2C12.62-27.12%2C16.35-30.66l8.56-8.13h-58.22Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m1749.91%2C310.42c-16.03%2C25.19-30.16%2C38.17-69.47%2C38.17h-16.09s-17.16%2C0-17.16%2C0l-.05-47.84h28.41c50.2.65%2C52.81%2C18.26%2C52.81%2C18.26v-61.35s-2.66%2C18.03-54.56%2C18.28h-26.66v-47.85h32.72c23.52.1%2C46.58%2C2.74%2C64.51%2C24.78-1.53-9.15-1.91-19.07-2.29-30.13v-13.73c0-4.2%2C0-8.39.38-12.2-9.18%2C5.57-23.42%2C6.35-36.44%2C6.46h-87.97v.04h-10.13s14.08%2C1.52%2C14.08%2C53.65l.09%2C18.05v45.15c-.07%2C51.71-14.06%2C53.23-14.06%2C53.23h10.02s74.44.01%2C74.44.01h0s9.71-.01%2C9.71-.01c14.12%2C0%2C32.06%2C0%2C42.37%2C6.49-.38-3.05-.38-6.49-.38-10.31%2C0-4.96%2C0-10.31.38-15.65%2C0-15.65%2C3.44-35.88%2C5.34-43.52Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m1581.88%2C252.82c-1.14-9.14-1.91-19.05-2.29-30.1v-13.72c0-4.19%2C0-8.39.38-12.2-9.64%2C6.07-25.97%2C6.45-39.9%2C6.48h-62.73c-6.86-.01-14.29-.11-21.23-.94l-18.29%2C19.54v.83c-.38%2C11.05-1.14%2C20.96-2.29%2C30.1%2C16.97-20.85%2C38.2-24.33%2C60.64-24.72v92.26c-.08%2C51.54-14.04%2C53.06-14.04%2C53.06h53.14s-14.04-1.52-14.04-53.52v-2.36h0v-89.44h0c22.45.4%2C43.68%2C3.88%2C60.64%2C24.73Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m1403.08%2C259.02c3.29%2C9.64%2C4.88%2C19.98%2C4.88%2C30.29%2C0%2C36.36-19.69%2C78.82-75.19%2C78.82s-75.2-42.46-75.2-78.82%2C19.69-79.12%2C75.2-79.12c24.03%2C0%2C41.92%2C8.51%2C54.21%2C21.55l14.47-12.2c-16.77-17.27-40.6-27.34-68.68-27.34-55.92%2C0-94.98%2C39.93-94.98%2C97.09s39.06%2C96.83%2C94.98%2C96.83%2C94.98-39.82%2C94.98-96.83c0-17.1-3.5-32.65-9.89-46.06l-14.78%2C15.79Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Cpolygon%20points%3D%221332.76%20289.48%201283.5%20275.41%201332.76%20320.69%201471.34%20172.63%201332.76%20289.48%22%20fill%3D%22%2356bc79%22%20stroke-width%3D%220%22%3E%3C%2Fpolygon%3E%3Cpath%20d%3D%22m1332.79%2C170.09c-23.01%2C0-23.01%2C1.67-23.01%2C8.29v8.21s9.34-2.29%2C22.99-2.29%2C22.99%2C2.29%2C22.99%2C2.29v-8.25c0-6.58.04-8.25-22.97-8.25Z%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Fpath%3E%3Crect%20x%3D%221329.7%22%20y%3D%22219.94%22%20width%3D%226.13%22%20height%3D%2218.39%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221329.7%22%20y%3D%22339.99%22%20width%3D%226.13%22%20height%3D%2218.39%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221263.55%22%20y%3D%22286.09%22%20width%3D%2218.39%22%20height%3D%226.13%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221383.6%22%20y%3D%22286.09%22%20width%3D%2218.39%22%20height%3D%226.13%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221301.22%22%20y%3D%22227.98%22%20width%3D%223.06%22%20height%3D%2218.39%22%20transform%3D%22translate%2855.94%20683.14%29%20rotate%28-30%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221361.25%22%20y%3D%22331.95%22%20width%3D%223.06%22%20height%3D%2218.39%22%20transform%3D%22translate%2812%20727.08%29%20rotate%28-30%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221271.59%22%20y%3D%22317.64%22%20width%3D%2218.39%22%20height%3D%223.06%22%20transform%3D%22translate%2812.15%20683.65%29%20rotate%28-30.02%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221279.25%22%20y%3D%22249.95%22%20width%3D%223.06%22%20height%3D%2218.39%22%20transform%3D%22translate%28415.97%201238.77%29%20rotate%28-60%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221383.22%22%20y%3D%22309.98%22%20width%3D%223.06%22%20height%3D%2218.39%22%20transform%3D%22translate%28415.98%201358.82%29%20rotate%28-60%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221293.56%22%20y%3D%22339.61%22%20width%3D%2218.39%22%20height%3D%223.06%22%20transform%3D%22translate%28356.03%201298.88%29%20rotate%28-60.01%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3Crect%20x%3D%221353.59%22%20y%3D%22235.64%22%20width%3D%2218.39%22%20height%3D%223.06%22%20transform%3D%22translate%28476.09%201298.87%29%20rotate%28-60.01%29%22%20fill%3D%22%230e152a%22%20stroke-width%3D%220%22%3E%3C%2Frect%3E%3C%2Fsvg%3E';
+const LEVELS = ['Easy', 'Medium', 'Hard', 'Connoisseur'];
+const RANKS = [['Apprentice', 0], ['Journeyman', 50], ['Watchmaker', 150], ['Master Watchmaker', 350], ['Master Horologer', 700]];
+const FIELD = [['Avery Kline', 'AK', 772, 17, 42], ['Lin Okafor', 'LO', 536, 9, 33], ['Rowan Vale', 'RV', 402, 24, 24], ['Remy Duval', 'RD', 227, 5, 14], ['Sam Ortega', 'SO', 157, 10, 12], ['Cameron Weiss', 'CW', 128, 2, 18], ['Jo Arai', 'JA', 66, 7, 9], ['Finley Marsh', 'FM', 24, 0, 3], ['Taylor Haddad', 'TH', 8, 2, 2]];
+const L4 = ['A', 'B', 'C', 'D'];
+
+const params = new URLSearchParams(location.search);
+const chName = (params.get('name') || '').trim().slice(0, 40);
+const chRes = params.get('result');
+const challenge = chName && /^[01]{4}$/.test(chRes || '') ? { name: chName, res: chRes } : null;
+const S = {
+  day: params.get('day') === 'fri' ? 'fri' : 'wed',
+  member: params.get('guest') !== '1' && !challenge,
+  cur: 0, sel: null, modal: false, lb: 'correct', toast: '', linkName: 'Sam',
+  ans: { wed: {}, fri: {} }, before: null
+};
+
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const rankOf = (n) => RANKS.reduce((k, r, i) => (n >= r[1] ? i : k), 0);
+function community(votes, choice) {
+  const c = votes.map((n, i) => n + Number(i === choice)), t = c.reduce((a, b) => a + b, 0);
+  const exact = c.map((n) => n * 100 / t), p = exact.map(Math.floor);
+  const left = 100 - p.reduce((a, b) => a + b, 0);
+  exact.map((v, i) => ({ i, f: v - p[i] })).sort((a, b) => b.f - a.f).slice(0, left).forEach(({ i }) => { p[i] += 1; });
+  return p;
+}
+const ICON = {
+  left: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  right: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  trophy: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg>',
+  wa: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+  x: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+
+function model() {
+  const R = ROUNDS[S.day], qs = R.qs, ans = S.ans[S.day];
+  const answered = Object.keys(ans).length, ok = qs.filter((q, i) => ans[i] === q.c).length;
+  const all = answered === 4, total = S.member ? R.base + ok : 0, ri = rankOf(total), nxt = RANKS[ri + 1];
+  const streak = R.streakBefore + (answered ? 1 : 0);
+  return { R, qs, ans, answered, ok, all, total, ri, nxt, streak, newTitle: S.member && all && rankOf(R.base) < ri };
+}
+
+function renderDemo() {
+  const b = (id, label, on) => `<button type="button" class="chip" data-act="${id}" aria-pressed="${on}">${label}</button>`;
+  document.getElementById('demo').innerHTML =
+    b('day-wed', 'Wednesday round', S.day === 'wed') + b('day-fri', 'Friday round', S.day === 'fri') +
+    b('as-member', 'Member', S.member) + b('as-guest', 'Guest', !S.member) + b('reset', 'Start over', false);
+}
+
+function progressHTML(m) {
+  if (!S.member) return '';
+  const band = m.nxt ? (m.total - RANKS[m.ri][1]) / (m.nxt[1] - RANKS[m.ri][1]) : 1, left = m.nxt ? m.nxt[1] - m.total : 0;
+  const next = m.nxt ? `${left} more correct ${left === 1 ? 'answer' : 'answers'} to ${m.nxt[0]}.` : 'The highest title in WatchVote Trivia.';
+  return `<section class="card prog" aria-label="Your progress">
+<div class="prog-main"><p class="eyebrow">YOUR TITLE</p><span class="prog-title">${RANKS[m.ri][0]}</span>
+<div class="bar" role="progressbar" aria-label="Progress to ${m.nxt ? m.nxt[0] : 'the top title'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(band * 100)}"><i style="width:${Math.round(band * 100)}%"></i></div>
+<p class="muted">${next}</p></div>
+<div class="stats"><div class="stat"><p class="eyebrow">STREAK</p><b>${m.streak} ${m.streak === 1 ? 'day' : 'days'}</b></div><div class="stat"><p class="eyebrow">CORRECT</p><b>${m.total}</b></div><div class="stat"><p class="eyebrow">TODAY</p><b class="acc">${m.ok}/4</b></div></div>
+</section>`;
+}
+
+function stepsHTML(m) {
+  const max = m.all ? 4 : 3;
+  const steps = m.qs.map((q, i) => {
+    const a = m.ans[i], done = a !== undefined, ok = done && a === q.c;
+    return `<button type="button" class="step" data-act="go" data-i="${i}" aria-current="${i === S.cur ? 'step' : 'false'}" aria-label="Question ${i + 1}, ${LEVELS[i]}${done ? (ok ? ', correct' : ', wrong') : ''}"><span class="dot ${done ? (ok ? 'ok' : 'no') : ''}">${done ? (ok ? '✓' : '✕') : i + 1}</span>${LEVELS[i]}</button>`;
+  }).join('');
+  return `<nav class="steps" aria-label="Today's questions">
+<button type="button" class="arrow" data-act="prev" aria-label="Previous question" aria-disabled="${S.cur === 0}">${ICON.left}</button>
+<div class="step-grid">${steps}</div>
+<button type="button" class="arrow" data-act="next" aria-label="Next question" aria-disabled="${S.cur >= max}" style="transform:scaleX(-1)">${ICON.left}</button>
+</nav>`;
+}
+
+function questionHTML(m) {
+  const qi = Math.min(S.cur, 3), q = m.qs[qi], pick = m.ans[qi], done = pick !== undefined, ok = done && pick === q.c;
+  let h = `<article class="card qcard" aria-labelledby="qtitle">`;
+  if (q.bench) h += `<div class="bench"><img src="${q.bench.photo}" alt="Illustrated portrait of a fictional watchmaker"><div><p class="eyebrow acc">QUESTION FROM THE BENCH</p><div class="name">${q.bench.name}</div><div class="small">${q.bench.where}<br>${q.bench.city}</div></div></div>`;
+  h += `<div style="display:flex;flex-direction:column;gap:12px"><div class="tags"><span class="eyebrow">QUESTION ${qi + 1} OF 4</span><span class="tag">${LEVELS[qi].toUpperCase()}</span>${q.img ? '<span class="tag dark">NAME THAT WATCH</span>' : ''}</div><h2 class="q" id="qtitle">${esc(q.prompt)}</h2></div>`;
+  if (q.img && !done) h += `<figure><img class="crop" src="${q.img.crop}" alt="Detail of a watch dial"><figcaption>${q.img.credit}</figcaption></figure>`;
+  if (!done) {
+    h += `<div class="opts" role="radiogroup" aria-label="Answer options">${q.options.map((o, i) => `<button type="button" class="opt" role="radio" data-act="pick" data-i="${i}" aria-checked="${S.sel === i}"><span class="badge">${L4[i]}</span><span class="olabel">${esc(o)}</span></button>`).join('')}</div>
+<div class="row"><button type="button" class="btn" data-act="submit" aria-disabled="${S.sel === null}">Submit answer</button><span class="small">One answer. It locks once you submit.</span></div>`;
+  } else {
+    const pct = community(q.votes, pick);
+    h += `<div class="verdict ${ok ? 'ok' : 'no'}">${q.img ? `<figure><img class="full" src="${q.img.full}" alt="Full illustration of the fictional watch"><figcaption>${q.img.credit}</figcaption></figure>` : ''}
+<div class="txt"><div class="row" style="gap:8px 16px"><span class="vhead">${ok ? 'CORRECT' : 'NOT QUITE'}</span>${ok ? '<span class="pill">+1 correct</span>' : ''}</div>
+<span class="answer">The answer is ${esc(q.options[q.c])}.</span><p class="expl">${esc(q.explanation)}</p>${q.more ? `<a class="more" href="#" onclick="return false">Read more on WatchVote${ICON.right}</a>` : ''}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p class="eyebrow">${pct[q.c]}% OF COLLECTORS GOT THIS RIGHT</p>
+${q.options.map((o, i) => { const c = i === q.c, p = i === pick; const tag = c && p ? '✓ YOUR ANSWER' : c ? '✓ CORRECT ANSWER' : p ? 'YOUR ANSWER' : '';
+  return `<div class="res ${c ? 'c' : p ? 'p' : ''}"><div class="top"><span class="badge">${L4[i]}</span><span class="rt"><span class="olabel">${esc(o)}</span>${tag ? `<span class="rtag">${tag}</span>` : ''}</span><span class="pct">${pct[i]}%</span></div><div class="track" aria-hidden="true"><i style="width:${pct[i]}%"></i></div></div>`; }).join('')}
+</div>
+<button type="button" class="btn" data-act="after" style="align-self:flex-start">${m.all ? 'See your round' : 'Next question'}${ICON.right}</button>`;
+  }
+  return h + `</article>`;
+}
+
+function shareText(m) {
+  const emoji = m.qs.map((q, i) => m.ans[i] === undefined ? '⬜' : m.ans[i] === q.c ? '🟩' : '🟥').join('');
+  const bench = m.qs[3].bench;
+  return ['WatchVote Daily Trivia ✦ ' + m.R.share, emoji + '  ' + m.ok + '/4', 'Streak: ' + m.streak + ' days', ...(bench ? ['Bench question by ' + bench.name] : []), 'watchvote.com/trivia'].join('\n');
+}
+
+function summaryHTML(m) {
+  const sq = m.qs.map((q, i) => { const k = m.ans[i] === q.c; return `<div><span class="b" role="img" aria-label="${LEVELS[i]}: ${k ? 'correct' : 'wrong'}" style="background:${k ? 'var(--green-900)' : 'var(--red-500)'}">${k ? '✓' : '✕'}</span><span class="l">${LEVELS[i]}</span></div>`; }).join('');
+  const left = m.nxt ? m.nxt[1] - m.total : 0;
+  return `<section class="card sum" aria-label="Round complete">
+<div style="display:flex;flex-direction:column;gap:16px"><p class="eyebrow acc">ROUND COMPLETE ✦ ${m.R.label}</p><h2>${m.ok} of 4 correct.</h2><div class="bigsq">${sq}</div>
+<p class="muted" style="font-size:16px">Streak: ${m.streak} days. Your answers and explanations stay here until tomorrow.</p></div>
+${m.newTitle ? `<div class="newtitle"><span class="troph">${ICON.trophy}</span><div style="display:flex;flex-direction:column;gap:4px"><p class="eyebrow acc">NEW TITLE EARNED</p><span class="prog-title">${RANKS[m.ri][0]}</span><p class="muted">${m.nxt ? `${left} more correct answers to ${m.nxt[0]}.` : ''}</p></div></div>` : ''}
+<div class="block"><h3 class="h3">Share your result</h3><div class="btns"><button type="button" class="btn" data-act="share">Share</button><button type="button" class="btn o" data-act="copy">Copy text</button><button type="button" class="btn o" data-act="story">Download story</button></div>
+<pre class="share">${esc(shareText(m))}</pre></div>
+<div class="block"><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">Challenge a friend</h3><p class="muted" style="font-size:16px">We'll send them today's four questions with your score on top.</p></div>
+<label class="fld">Your name on the link (optional)<input type="text" id="linkname" placeholder="A collector" value="${esc(S.linkName)}" maxlength="40"></label>
+<button type="button" class="btn" data-act="challenge" style="align-self:flex-start">Copy challenge link</button></div>
+<p class="toast" role="status" aria-live="polite">${esc(S.toast)}</p>
+</section>`;
+}
+
+function leaderboardHTML(m) {
+  const byC = S.lb === 'correct', mob = matchMedia('(max-width: 767px)').matches;
+  const people = S.member ? [...FIELD, ['You', 'S', m.total, m.streak, Math.max(m.streak, 12), true]] : FIELD;
+  const rows = people.slice().sort(byC ? (a, b) => b[2] - a[2] : (a, b) => b[3] - a[3] || b[4] - a[4]).slice(0, 10);
+  const cols = mob ? '32px minmax(0,1fr) auto' : byC ? '48px minmax(0,1fr) 200px 120px' : '48px minmax(0,1fr) 200px 120px 80px';
+  const head = mob ? '' : `<div class="lrow h" style="grid-template-columns:${cols}"><span>RANK</span><span>COLLECTOR</span><span>TITLE</span>${byC ? '<span class="r">CORRECT</span>' : '<span class="r">CURRENT</span><span class="r">BEST</span>'}</div>`;
+  const body = rows.map((p, i) => {
+    const me = !!p[5], name = me || !mob ? p[0] : p[0].split(' ')[0] + ' ' + p[0].split(' ')[1][0] + '.', title = RANKS[rankOf(p[2])][0];
+    const main = byC ? p[2] : p[3] + (p[3] === 1 ? ' day' : ' days');
+    return `<div class="lrow${me ? ' me' : ''}" style="grid-template-columns:${cols}"><span class="rk${i < 3 ? ' top' : ''}">${i + 1}</span><div class="who"><span class="av">${p[1]}</span><span class="nm"><b>${name}</b>${mob ? `<span class="small">${title}</span>` : ''}</span></div>${mob ? '' : `<span class="ttl">${title}</span>`}<span class="val">${main}${mob && !byC ? `<span class="small" style="font-weight:400">Best ${p[4]}</span>` : ''}</span>${!mob && !byC ? `<span class="ttl r">${p[4]}</span>` : ''}</div>`;
+  }).join('');
+  const tab = (k, l) => `<button type="button" class="tab" role="tab" data-act="lb" data-k="${k}" aria-selected="${S.lb === k}">${l}</button>`;
+  return `<section class="card" aria-label="Leaderboard" style="overflow:hidden"><div class="lb-head"><div style="display:flex;flex-direction:column;gap:8px"><h2 class="h3" style="font-size:32px">Leaderboard</h2><p class="muted">${byC ? 'Ranked by all-time correct answers. Every level counts the same.' : 'Days in a row with at least one answer. Miss a day and it starts over.'}</p></div>
+<div class="tabs" role="tablist" aria-label="Leaderboard type">${tab('correct', 'Most correct answers')}${tab('streak', 'Streak')}</div></div>${head}${body}
+<p class="lb-note">Titles by correct answers: Apprentice from 0, Journeyman from 50, Watchmaker from 150, Master Watchmaker from 350 and Master Horologer from 700.</p></section>`;
+}
+
+function render() {
+  const m = model();
+  renderDemo();
+  let h = `<header class="head"><p class="eyebrow acc">WATCHVOTE TRIVIA ✦ ${m.R.label}</p><h1 class="title">Four questions a day.</h1><p class="lead">One for every level, from Easy to Connoisseur. Every correct answer moves you toward the next title.</p><span class="fresh">New questions every day.</span></header>`;
+  h += progressHTML(m);
+  if (challenge) {
+    const k = [...challenge.res].filter((r) => r === '1').length;
+    h += `<section class="challenge" aria-label="Friend challenge"><div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px"><p class="eyebrow acc">FRIEND CHALLENGE</p><h2>${esc(challenge.name)} scored ${k} of 4 today. Can you beat that?</h2></div><div class="sq" role="img" aria-label="${esc(challenge.name)}'s results">${[...challenge.res].map((r) => `<span style="background:${r === '1' ? 'var(--green-900)' : 'var(--red-500)'}"></span>`).join('')}</div></section>`;
+  }
+  h += stepsHTML(m);
+  h += S.cur === 4 && m.all ? summaryHTML(m) : questionHTML(m);
+  h += leaderboardHTML(m);
+  h += `<section class="wa"><div style="flex:1;display:flex;gap:16px;align-items:center"><span class="ic">${ICON.wa}</span><div style="display:flex;flex-direction:column;gap:4px"><span class="h3" style="font-size:22px">Never miss a round</span><span class="small" style="font-size:15px">A reminder every morning at 7:00 ET.</span></div></div><button type="button" class="btn" data-act="noop">Join on WhatsApp</button></section>`;
+  document.getElementById('app').innerHTML = h;
+  const mr = document.getElementById('modal-root');
+  if (S.modal) {
+    const q = m.qs[Math.min(S.cur, 3)];
+    mr.innerHTML = `<div class="overlay" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button type="button" class="x" data-act="close" aria-label="Close">${ICON.x}</button>
+<div style="display:flex;flex-direction:column;gap:16px"><h2 id="mtitle">Log in to answer</h2><p class="muted" style="font-size:16px">Trivia is for WatchVote members. Log in or create a free account to answer, keep a streak and earn your title.</p></div>
+<div class="saved"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p class="eyebrow acc">QUESTION ${Math.min(S.cur, 3) + 1} ✦ ${LEVELS[Math.min(S.cur, 3)].toUpperCase()}</p><span class="answer" style="font-size:22px">${L4[S.sel]}. ${esc(q.options[S.sel])}</span></div><span class="small" style="text-align:right;flex:none">Saved,<br>not submitted</span></div>
+<div class="mbtns"><button type="button" class="btn" data-act="login">Log in</button><button type="button" class="btn o" data-act="login">Create a free account</button></div></div></div>`;
+    const first = mr.querySelector('[data-act="login"]'); if (first) first.focus();
+  } else mr.innerHTML = '';
+}
+
+function flash(msg) { S.toast = msg; render(); clearTimeout(flash.t); flash.t = setTimeout(() => { S.toast = ''; render(); }, 2600); }
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+  flash(msg);
+}
+
+async function story(m) {
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+  try { await Promise.all(['700 112px "Cormorant Garamond"', 'italic 600 28px "Cormorant Garamond"', '500 14px "Jost"', '400 14px "Jost"'].map((f) => document.fonts.load(f))); } catch (e) {}
+  x.fillStyle = v('--warm-600'); x.fillRect(0, 0, W, H);
+  const logo = new Image(); logo.src = LOGO_DATA;
+  await new Promise((r) => { logo.onload = r; logo.onerror = r; });
+  if (logo.naturalWidth) { const lh = 144, lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, 144, lw, lh); }
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = v('--brand-accent'); x.font = '500 42px Jost'; if ('letterSpacing' in x) x.letterSpacing = '6px';
+  x.fillText('MY DAILY TRIVIA ✦ ' + m.R.label, W / 2, 420); if ('letterSpacing' in x) x.letterSpacing = '0px';
+  x.fillStyle = v('--brand-primary'); x.font = '700 336px "Cormorant Garamond"'; x.fillText(m.ok + '/4', W / 2, 760);
+  x.font = 'italic 600 84px "Cormorant Garamond"'; x.fillText('correct today', W / 2, 910);
+  const g = 24, sw = (W - 144 - 3 * g) / 4;
+  m.qs.forEach((q, i) => { const k = m.ans[i] === q.c; x.fillStyle = k ? v('--green-900') : v('--red-500'); x.beginPath(); x.roundRect(72 + i * (sw + g), 1000, sw, 144, 24); x.fill(); x.fillStyle = '#fff'; x.font = '600 56px Jost'; x.fillText(k ? '✓' : '✕', 72 + i * (sw + g) + sw / 2, 1092); });
+  x.fillStyle = '#fff'; x.beginPath(); x.roundRect(72, 1216, W - 144, 216, 30); x.fill();
+  x.fillStyle = v('--border-subtle'); x.fillRect(W / 2, 1216, 3, 216);
+  x.fillStyle = v('--brand-primary'); x.font = '700 78px "Cormorant Garamond"'; x.fillText(m.streak + ' days', W / 4 + 36, 1330);
+  x.fillStyle = v('--brand-accent'); x.font = '700 72px "Cormorant Garamond"'; x.fillText(RANKS[m.ri][0], W * 3 / 4 - 36, 1330);
+  x.fillStyle = v('--text-secondary'); x.font = '400 42px Jost'; x.fillText('streak', W / 4 + 36, 1396); x.fillText('title', W * 3 / 4 - 36, 1396);
+  if (m.qs[3].bench) { x.font = '400 42px Jost'; x.fillText('Bench question by ' + m.qs[3].bench.name, W / 2, 1510); }
+  x.fillStyle = v('--brand-primary'); x.font = '700 72px "Cormorant Garamond"'; x.fillText('Can you beat it?', W / 2, 1660);
+  x.beginPath(); x.roundRect(W / 2 - 330, 1716, 660, 132, 30); x.fill();
+  x.fillStyle = '#fff'; x.font = '500 42px Jost'; if ('letterSpacing' in x) x.letterSpacing = '3px'; x.fillText('WATCHVOTE.COM/TRIVIA', W / 2, 1797);
+  const a = document.createElement('a'); a.download = 'watchvote-trivia-' + S.day + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+  flash('Story image downloaded.');
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, m = model(), i = Number(el.dataset.i);
+  if (act === 'close-bg' && e.target !== el) return;
+  const linkInput = document.getElementById('linkname'); if (linkInput) S.linkName = linkInput.value;
+  switch (act) {
+    case 'day-wed': case 'day-fri': S.day = act.slice(4); S.cur = 0; S.sel = null; break;
+    case 'as-member': S.member = true; break;
+    case 'as-guest': S.member = false; break;
+    case 'reset': S.ans = { wed: {}, fri: {} }; S.cur = 0; S.sel = null; S.modal = false; break;
+    case 'go': S.cur = i; S.sel = null; break;
+    case 'prev': if (S.cur > 0) { S.cur -= 1; S.sel = null; } break;
+    case 'next': if (S.cur < (m.all ? 4 : 3)) { S.cur += 1; S.sel = null; } break;
+    case 'pick': S.sel = i; if (!S.member) S.modal = true; break;
+    case 'submit': if (S.sel === null) return; if (!S.member) { S.modal = true; break; } S.ans[S.day] = { ...m.ans, [S.cur]: S.sel }; S.sel = null; break;
+    case 'after': { const after = model(); if (after.all) S.cur = 4; else { const n = [0, 1, 2, 3].find((k) => after.ans[k] === undefined && k > S.cur); S.cur = n ?? [0, 1, 2, 3].find((k) => after.ans[k] === undefined); } break; }
+    case 'close': case 'close-bg': S.modal = false; S.sel = null; break;
+    case 'login': S.member = true; S.modal = false; break;
+    case 'lb': S.lb = el.dataset.k; break;
+    case 'copy': return copy(shareText(m), 'Result copied.');
+    case 'share': if (navigator.share) { navigator.share({ text: shareText(m) }).catch(() => {}); return; } return copy(shareText(m), 'Result copied. Paste it anywhere.');
+    case 'story': story(m).catch(() => flash('Couldn’t make the image. You can still copy the text.')); return;
+    case 'challenge': { const u = new URL(location.href); u.search = ''; u.searchParams.set('day', S.day); u.searchParams.set('name', (S.linkName || 'A collector').trim().slice(0, 40) || 'A collector'); u.searchParams.set('result', m.qs.map((q, k) => (m.ans[k] === q.c ? '1' : '0')).join('')); return copy(u.href, 'Challenge link copied.'); }
+    default: return;
+  }
+  render();
+  if (['go', 'prev', 'next', 'after', 'day-wed', 'day-fri'].includes(act)) document.querySelector('.steps').scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.modal) { S.modal = false; S.sel = null; render(); } });
+let lastMob = matchMedia('(max-width: 767px)').matches;
+addEventListener('resize', () => { const now = matchMedia('(max-width: 767px)').matches; if (now !== lastMob) { lastMob = now; render(); } });
+render();
+})();
+</script>
+</body>
+</html>
